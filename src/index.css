@@ -57,10 +57,16 @@
   --neutral-700: #374151;
   --neutral-1000: #000000;
 
+  /* Petrol-Teal mood (diekstrak dari poster Instagram PLN UID Bali) */
+  --petrol-950: #052C33;
+  --petrol-800: #0A5866;
+  --petrol-600: #047A96;
+  --petrol-mist: #314043;
+  --petrol-slate: #394345;
+
   /* Neutral terpakai (tidak berubah antar tema) */
   --ink: #111217;
-  --mute: #626974;      /* 5,9:1 di putih — dipertahankan dari desain awal */
-  --hero: #07080E;
+  --mute: #626974;      /* 5,5:1 di putih — dipertahankan dari desain awal */
   --hero-fg-2: #E3E8F0;
   --hero-fg-3: #C5CEDA;
   --hero-fg-4: #B6C1D0;
@@ -81,38 +87,39 @@
   --track: #F1F1F2;
   --bar: #23242A;
 
-  /* Hero gelap */
-  --hero-glow-left: rgb(0 175 240 / .35);
-  --hero-glow-right: rgb(255 255 0 / .14);
-  --hero-btn-hover: var(--pln-blue-100);
+  /* Hero gelap · Petrol-Teal (#052C33) + kabut slate-teal (#314043 / #0A5866) */
+  --hero: var(--petrol-950);
+  --hero-glow-left: rgb(49 64 67 / .78);
+  --hero-glow-right: rgb(10 88 102 / .55);
+  --hero-btn-hover: color-mix(in srgb, var(--petrol-600) 14%, white);
   --tab-underline: var(--pln-yellow);
   --live: var(--pln-yellow);
-  --kpi-accent: var(--pln-teal);
-  --spark-sentiment: var(--pln-blue-400);
-  --spark-volume: var(--pln-blue-200);
-  --spark-docs: var(--pln-blue-300);
-  --spark-tjsl: var(--pln-teal);
+  --kpi-accent: var(--petrol-600);
+  --spark-sentiment: #4DB8CF;
+  --spark-volume: #A6DCE6;
+  --spark-docs: #7AD6E6;
+  --spark-tjsl: #5CC8DC;
 
-  /* Kanvas terang · interaksi */
-  --brand: var(--pln-blue-500);
-  --accent: var(--pln-blue-700);
-  --link: var(--pln-blue-700);
-  --link-strong: var(--pln-blue-700);
-  --focus-ring: var(--pln-blue-500);
-  --focus-halo: var(--pln-blue-700);
-  --selected: var(--pln-deep);
-  --selected-hover: var(--pln-blue-700);
-  --seg-on-bg: var(--pln-deep);
+  /* Kanvas terang · interaksi (keluarga Petrol-Teal, WCAG AA ≥ 4.5:1 di putih) */
+  --brand: var(--petrol-600);
+  --accent: var(--petrol-800);
+  --link: var(--petrol-600);
+  --link-strong: var(--petrol-800);
+  --focus-ring: var(--petrol-600);
+  --focus-halo: var(--petrol-950);
+  --selected: var(--petrol-950);
+  --selected-hover: var(--petrol-800);
+  --seg-on-bg: var(--petrol-950);
   --seg-on-fg: var(--neutral-0);
-  --seg-on-border: var(--pln-deep);
-  --hover-card: var(--pln-blue-700);
-  --hover-pill: var(--pln-blue-500);
-  --row-hover: color-mix(in srgb, var(--pln-blue-50) 60%, transparent);
-  --mark: var(--pln-blue-100);
-  --chip-tjsl-border: var(--pln-blue-200);
-  --chip-tjsl-fg: var(--pln-blue-700);
+  --seg-on-border: var(--petrol-950);
+  --hover-card: var(--petrol-800);
+  --hover-pill: var(--petrol-600);
+  --row-hover: color-mix(in srgb, var(--petrol-600) 8%, transparent);
+  --mark: color-mix(in srgb, var(--petrol-600) 16%, white);
+  --chip-tjsl-border: color-mix(in srgb, var(--petrol-600) 35%, white);
+  --chip-tjsl-fg: var(--petrol-800);
 
-  /* Data viz · semantik dulu */
+  /* Data viz · semantik dulu (tidak disentuh) */
   --pos: var(--emerald);
   --neu: var(--neutral-400);
   --neg: var(--red-alert);
@@ -130,10 +137,10 @@
   --sev-low-fg: var(--mute);
   --alert-text: var(--red-text);
 
-  /* Data viz · seri (TJSL selalu Blue 500, lainnya abu netral) */
-  --series-1: var(--pln-blue-500);
-  --series-2: var(--pln-teal);
-  --series-3: var(--pln-deep);
+  /* Data viz · seri (TJSL menonjol dalam teal-cyan, lainnya abu netral) */
+  --series-1: var(--petrol-600);
+  --series-2: var(--petrol-800);
+  --series-3: var(--petrol-950);
   --series-4: var(--yellow-amber-fill);
   --series-5: var(--neutral-400);
   --series-tjsl: var(--series-1);
@@ -141,35 +148,36 @@
   --chart-label: var(--neutral-700);
   --chart-cursor: var(--neutral-500);
 
-  /* Heatmap: putih → Blue 100 → 300 → 500 → 800 */
+  /* Heatmap: putih → Petrol-Teal bertingkat → puncak #0A5866 */
   --heat-0: var(--neutral-0);
-  --heat-1: var(--pln-blue-100);
-  --heat-2: var(--pln-blue-300);
-  --heat-3: var(--pln-blue-500);
-  --heat-4: var(--pln-blue-800);
-  --heat-peak: var(--pln-deep);
+  --heat-1: color-mix(in srgb, var(--petrol-600) 18%, white);
+  --heat-2: color-mix(in srgb, var(--petrol-600) 45%, white);
+  --heat-3: var(--petrol-600);
+  --heat-4: var(--petrol-950);
+  --heat-peak: var(--petrol-800);
 
   /* Medallion */
   --medal-bronze: #D9A441;
   --medal-silver: var(--neutral-400);
   --medal-gold: var(--yellow-amber-fill);
-  --arrow-flow: var(--pln-blue-300);
+  --arrow-flow: var(--petrol-600);
 
   /* Ilustrasi (thumbnail & peta) */
-  --thumb-bg-0: var(--pln-blue-50);
-  --thumb-bg-1: var(--pln-blue-100);
-  --thumb-bg-2: color-mix(in srgb, var(--pln-blue-50), var(--pln-blue-100));
-  --thumb-hill-0: var(--pln-blue-300);
-  --thumb-hill-1: var(--pln-blue-400);
-  --thumb-hill-2: var(--pln-blue-200);
-  --thumb-sea: var(--pln-blue-700);
+  --thumb-bg-0: color-mix(in srgb, var(--petrol-600) 10%, white);
+  --thumb-bg-1: color-mix(in srgb, var(--petrol-800) 12%, white);
+  --thumb-bg-2: color-mix(in srgb, var(--petrol-600) 16%, white);
+  --thumb-hill-0: color-mix(in srgb, var(--petrol-600) 55%, white);
+  --thumb-hill-1: color-mix(in srgb, var(--petrol-800) 55%, white);
+  --thumb-hill-2: color-mix(in srgb, var(--petrol-600) 38%, white);
+  --thumb-sea: var(--petrol-800);
   --map-neutral: #A4B6C6;
-  --map-tint: var(--pln-blue-200);
-  --map-ok: var(--pln-blue-300);
+  --map-tint: #6EB5C4;
+  --map-ok: #7AD6E6;
 }
 
 /* ---- 3 · TEMA MONOKROM (palet sebelumnya, hanya selisihnya) --------------- */
 [data-theme='mono'] {
+  --hero: #07080E;
   --hero-glow-left: rgb(0 162 233 / .32);
   --hero-glow-right: rgb(255 196 0 / .18);
   --hero-btn-hover: #EAF0F5;
@@ -338,11 +346,11 @@
 }
 
 @layer components {
-  /* Cahaya ambient hero: kiri = Blue, kanan = Yellow lembut, vignette netral */
+  /* Cahaya ambient hero: kabut slate-teal di sudut atas/bawah di atas dasar petrol-teal */
   .hero-ambient {
     background:
-      radial-gradient(ellipse at 5% 108%, var(--hero-glow-left), transparent 61%),
-      radial-gradient(ellipse at 94% -12%, var(--hero-glow-right), transparent 54%),
-      radial-gradient(ellipse at 48% 45%, transparent 45%, rgb(0 0 0 / .6) 140%);
+      radial-gradient(ellipse at 10% 8%, var(--hero-glow-left), transparent 56%),
+      radial-gradient(ellipse at 92% 96%, var(--hero-glow-right), transparent 58%),
+      radial-gradient(ellipse at 48% 45%, transparent 48%, rgb(0 0 0 / .35) 140%);
   }
 }
