@@ -1,6 +1,6 @@
 export const topics = ['Pelayanan & PLN Mobile', 'Program TJSL', 'SPKLU & EV Bali', 'Gangguan Listrik', 'Tarif & Promo'] as const
 export const sentiments = ['Positif', 'Netral', 'Negatif'] as const
-export const colors = ['#10B981', '#9CA3AF', '#EF4444']
+export const colors = ['var(--pos)', 'var(--neu)', 'var(--neg)']
 export const regions = ['Denpasar', 'Badung', 'Gianyar', 'Buleleng', 'Tabanan']
 export const outlets = ['Bali Post', 'NusaBali', 'Radar Bali', 'Tribun Bali', 'Antara Bali'] as const
 export const platforms = ['Instagram', 'TikTok', 'YouTube', 'News'] as const

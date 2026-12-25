@@ -1,19 +1,308 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300&family=JetBrains+Mono:wght@400;500&display=swap');
 @import 'tailwindcss';
 
+/* ==========================================================================
+   DESIGN TOKENS — PLN UID Bali Humas Intelligence
+   Lapisan 1  Primitif merek (tidak bergantung tema)       → :root
+   Lapisan 2  Peran semantik, tema PLN (default)           → :root, [data-theme='pln']
+   Lapisan 3  Peran semantik, tema Monokrom (sebelumnya)   → [data-theme='mono']
+   Lapisan 4  Pemetaan ke utility Tailwind (@theme inline) → komponen hanya
+              memakai nama peran (bg-selected, text-accent, …), tanpa hex.
+   ========================================================================== */
+
+/* ---- 1 · PRIMITIF -------------------------------------------------------- */
+:root {
+  /* Warna inti logo (PLN Corporate Identity Guidelines) */
+  --pln-blue: #00AFF0;   /* Pantone 2995 C  · tiga gelombang */
+  --pln-yellow: #FFFF00; /* Pantone 803 C   · kotak */
+  --pln-red: #FF0000;    /* Pantone Red 032 C · petir (hanya logo mark) */
+  --pln-teal: #00A2B9;   /* Pantone 3135 C */
+  --pln-deep: #035B71;   /* Pantone 7477 C */
+
+  /* Skala Blue untuk UI */
+  --pln-blue-50: #E6F7FE;
+  --pln-blue-100: #CCEFFC;
+  --pln-blue-200: #99DFF9;
+  --pln-blue-300: #66CFF6;
+  --pln-blue-400: #33BFF3;
+  --pln-blue-500: var(--pln-blue);
+  --pln-blue-600: #0090C4;
+  --pln-blue-700: #00749F;
+  --pln-blue-800: var(--pln-deep);
+  --pln-blue-900: #06323F;
+
+  /* Yellow UI — #FFFF00 murni tidak untuk teks / fill besar di kanvas putih */
+  --yellow-soft: #FFF3A3;
+  --yellow-amber-text: #8A6D00;
+  --yellow-text-on-soft: #856800; /* amber-text digelapkan agar ≥ 4.5:1 di atas yellow-soft */
+  --yellow-amber-fill: #FFD60A;
+
+  /* Red UI — #FF0000 murni hanya di logo mark */
+  --red-alert: #E5322D;
+  --red-soft: #FDECEB;
+  --red-text: #B42318;
+
+  /* Semantik positif (satu-satunya hijau) */
+  --emerald: #10B981;
+  --emerald-soft: #E7F7EF;
+  --emerald-text: #076344;
+
+  /* Neutral */
+  --neutral-0: #FFFFFF;
+  --neutral-50: #F9F9F9;
+  --neutral-100: #F3F4F6;
+  --neutral-200: #EDEDED;
+  --neutral-400: #9CA3AF;
+  --neutral-500: #6B7280;
+  --neutral-700: #374151;
+  --neutral-1000: #000000;
+
+  /* Neutral terpakai (tidak berubah antar tema) */
+  --ink: #111217;
+  --mute: #626974;      /* 5,9:1 di putih — dipertahankan dari desain awal */
+  --hero: #07080E;
+  --hero-fg-2: #E3E8F0;
+  --hero-fg-3: #C5CEDA;
+  --hero-fg-4: #B6C1D0;
+  --pos-on-dark: #76E2B2;
+  --neg-on-dark: #FFAAA4;
+  --alert-on-dark: #FB8B83;
+  --spark-success: #63DCB2;
+  --pattern-neg: repeating-linear-gradient(135deg, rgb(255 255 255 / .55) 0 1.5px, transparent 1.5px 4px);
+}
+
+/* ---- 2 · PERAN SEMANTIK · TEMA PLN (default) ------------------------------ */
+:root,
+[data-theme='pln'] {
+  --surface: var(--neutral-0);
+  --line: var(--neutral-200);
+  --fog: var(--neutral-50);
+  --body: var(--neutral-700);
+  --track: #F1F1F2;
+  --bar: #23242A;
+
+  /* Hero gelap */
+  --hero-glow-left: rgb(0 175 240 / .35);
+  --hero-glow-right: rgb(255 255 0 / .14);
+  --hero-btn-hover: var(--pln-blue-100);
+  --tab-underline: var(--pln-yellow);
+  --live: var(--pln-yellow);
+  --kpi-accent: var(--pln-teal);
+  --spark-sentiment: var(--pln-blue-400);
+  --spark-volume: var(--pln-blue-200);
+  --spark-docs: var(--pln-blue-300);
+  --spark-tjsl: var(--pln-teal);
+
+  /* Kanvas terang · interaksi */
+  --brand: var(--pln-blue-500);
+  --accent: var(--pln-blue-700);
+  --link: var(--pln-blue-700);
+  --link-strong: var(--pln-blue-700);
+  --focus-ring: var(--pln-blue-500);
+  --focus-halo: var(--pln-blue-700);
+  --selected: var(--pln-deep);
+  --selected-hover: var(--pln-blue-700);
+  --seg-on-bg: var(--pln-deep);
+  --seg-on-fg: var(--neutral-0);
+  --seg-on-border: var(--pln-deep);
+  --hover-card: var(--pln-blue-700);
+  --hover-pill: var(--pln-blue-500);
+  --row-hover: color-mix(in srgb, var(--pln-blue-50) 60%, transparent);
+  --mark: var(--pln-blue-100);
+  --chip-tjsl-border: var(--pln-blue-200);
+  --chip-tjsl-fg: var(--pln-blue-700);
+
+  /* Data viz · semantik dulu */
+  --pos: var(--emerald);
+  --neu: var(--neutral-400);
+  --neg: var(--red-alert);
+  --tone-pos-bg: var(--emerald-soft);
+  --tone-pos-fg: var(--emerald-text);
+  --tone-neu-bg: #F0F1F3;
+  --tone-neu-fg: #47505B;
+  --tone-neg-bg: var(--red-soft);
+  --tone-neg-fg: var(--red-text);
+  --sev-high-bg: var(--red-soft);
+  --sev-high-fg: var(--red-text);
+  --sev-mid-bg: var(--yellow-soft);
+  --sev-mid-fg: var(--yellow-text-on-soft);
+  --sev-low-bg: var(--neutral-100);
+  --sev-low-fg: var(--mute);
+  --alert-text: var(--red-text);
+
+  /* Data viz · seri (TJSL selalu Blue 500, lainnya abu netral) */
+  --series-1: var(--pln-blue-500);
+  --series-2: var(--pln-teal);
+  --series-3: var(--pln-deep);
+  --series-4: var(--yellow-amber-fill);
+  --series-5: var(--neutral-400);
+  --series-tjsl: var(--series-1);
+  --series-other: var(--neutral-700);
+  --chart-label: var(--neutral-700);
+  --chart-cursor: var(--neutral-500);
+
+  /* Heatmap: putih → Blue 100 → 300 → 500 → 800 */
+  --heat-0: var(--neutral-0);
+  --heat-1: var(--pln-blue-100);
+  --heat-2: var(--pln-blue-300);
+  --heat-3: var(--pln-blue-500);
+  --heat-4: var(--pln-blue-800);
+  --heat-peak: var(--pln-deep);
+
+  /* Medallion */
+  --medal-bronze: #D9A441;
+  --medal-silver: var(--neutral-400);
+  --medal-gold: var(--yellow-amber-fill);
+  --arrow-flow: var(--pln-blue-300);
+
+  /* Ilustrasi (thumbnail & peta) */
+  --thumb-bg-0: var(--pln-blue-50);
+  --thumb-bg-1: var(--pln-blue-100);
+  --thumb-bg-2: color-mix(in srgb, var(--pln-blue-50), var(--pln-blue-100));
+  --thumb-hill-0: var(--pln-blue-300);
+  --thumb-hill-1: var(--pln-blue-400);
+  --thumb-hill-2: var(--pln-blue-200);
+  --thumb-sea: var(--pln-blue-700);
+  --map-neutral: #A4B6C6;
+  --map-tint: var(--pln-blue-200);
+  --map-ok: var(--pln-blue-300);
+}
+
+/* ---- 3 · TEMA MONOKROM (palet sebelumnya, hanya selisihnya) --------------- */
+[data-theme='mono'] {
+  --hero-glow-left: rgb(0 162 233 / .32);
+  --hero-glow-right: rgb(255 196 0 / .18);
+  --hero-btn-hover: #EAF0F5;
+  --tab-underline: var(--neutral-0);
+  --live: #45D6A0;
+  --kpi-accent: transparent;
+  --spark-sentiment: #63DCB2;
+  --spark-volume: #B6D3ED;
+  --spark-docs: #7DD3FC;
+  --spark-tjsl: #6EC8F1;
+
+  --brand: var(--ink);
+  --accent: var(--ink);
+  --link: var(--mute);
+  --link-strong: var(--ink);
+  --focus-ring: currentColor;
+  --focus-halo: transparent;
+  --selected: var(--ink);
+  --selected-hover: #34353C;
+  --seg-on-bg: var(--neutral-0);
+  --seg-on-fg: var(--ink);
+  --seg-on-border: var(--line);
+  --hover-card: var(--neutral-1000);
+  --hover-pill: var(--ink);
+  --row-hover: var(--fog);
+  --mark: #E3F3FC;
+  --chip-tjsl-border: #A7D7EE;
+  --chip-tjsl-fg: #075E86;
+
+  --neg: #EF4444;
+  --tone-neg-bg: #FFEDED;
+  --tone-neg-fg: #9F2525;
+  --sev-high-bg: #FFEDED;
+  --sev-high-fg: #9F2525;
+  --sev-mid-bg: #FFF3D9;
+  --sev-mid-fg: #815002;
+  --sev-low-bg: var(--fog);
+  --alert-text: #9F2525;
+
+  --series-tjsl: #0284C7;
+  --series-other: #30323A;
+
+  --heat-1: color-mix(in srgb, var(--ink) 22%, white);
+  --heat-2: color-mix(in srgb, var(--ink) 45%, white);
+  --heat-3: color-mix(in srgb, var(--ink) 68%, white);
+  --heat-4: color-mix(in srgb, var(--ink) 90%, white);
+  --heat-peak: #0284C7;
+
+  --medal-bronze: var(--line);
+  --medal-silver: var(--line);
+  --medal-gold: var(--line);
+  --arrow-flow: var(--ink);
+
+  --thumb-bg-0: #E2EBE9;
+  --thumb-bg-1: #E0E9E4;
+  --thumb-bg-2: #E1E9ED;
+  --thumb-hill-0: #9CAEAA;
+  --thumb-hill-1: #A4B6A9;
+  --thumb-hill-2: #9AAEB9;
+  --thumb-sea: #667E79;
+  --map-tint: #9BBBD2;
+  --map-ok: #7DD3FC;
+}
+
+/* ---- 4 · PEMETAAN KE TAILWIND --------------------------------------------- */
 @theme {
   --font-sans: 'Inter', 'General Sans', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  --color-ink: #111217;
-  --color-line: #ededed;
-  --color-mute: #626974;
-  --color-fog: #f9f9f9;
   --animate-enter: enter 220ms ease-out both;
   --animate-trace: trace 600ms ease-out both;
+  --animate-soft-pulse: soft-pulse 2.4s ease-in-out infinite;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-line: var(--line);
+  --color-mute: var(--mute);
+  --color-fog: var(--fog);
+  --color-body: var(--body);
+  --color-track: var(--track);
+  --color-bar: var(--bar);
+
+  --color-hero: var(--hero);
+  --color-hero-fg-2: var(--hero-fg-2);
+  --color-hero-fg-3: var(--hero-fg-3);
+  --color-hero-fg-4: var(--hero-fg-4);
+  --color-hero-btn: var(--hero-btn-hover);
+  --color-tab-underline: var(--tab-underline);
+  --color-live: var(--live);
+
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-link: var(--link);
+  --color-link-strong: var(--link-strong);
+  --color-selected: var(--selected);
+  --color-selected-hover: var(--selected-hover);
+  --color-seg-on-bg: var(--seg-on-bg);
+  --color-seg-on-fg: var(--seg-on-fg);
+  --color-seg-on-border: var(--seg-on-border);
+  --color-card-hover: var(--hover-card);
+  --color-pill-hover: var(--hover-pill);
+  --color-row-hover: var(--row-hover);
+  --color-mark: var(--mark);
+
+  --color-pos: var(--pos);
+  --color-neg: var(--neg);
+  --color-pos-on-dark: var(--pos-on-dark);
+  --color-neg-on-dark: var(--neg-on-dark);
+  --color-alert-on-dark: var(--alert-on-dark);
+  --color-alert-text: var(--alert-text);
+  --color-tone-pos-bg: var(--tone-pos-bg);
+  --color-tone-pos-fg: var(--tone-pos-fg);
+  --color-tone-neu-bg: var(--tone-neu-bg);
+  --color-tone-neu-fg: var(--tone-neu-fg);
+  --color-tone-neg-bg: var(--tone-neg-bg);
+  --color-tone-neg-fg: var(--tone-neg-fg);
+  --color-sev-high-bg: var(--sev-high-bg);
+  --color-sev-high-fg: var(--sev-high-fg);
+  --color-sev-mid-bg: var(--sev-mid-bg);
+  --color-sev-mid-fg: var(--sev-mid-fg);
+  --color-sev-low-bg: var(--sev-low-bg);
+  --color-sev-low-fg: var(--sev-low-fg);
+  --color-series-tjsl: var(--series-tjsl);
+  --color-series-other: var(--series-other);
+  --color-heat-peak: var(--heat-peak);
+  --color-flow: var(--arrow-flow);
+  --color-chip-tjsl-border: var(--chip-tjsl-border);
+  --color-chip-tjsl-fg: var(--chip-tjsl-fg);
 }
 
 @keyframes enter { from { opacity: .88; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes trace { from { stroke-dashoffset: .75; } to { stroke-dashoffset: 0; } }
+@keyframes soft-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .55; transform: scale(.82); } }
 
 @layer base {
   html {
@@ -22,14 +311,18 @@
     scroll-behavior: smooth;
   }
 
-  body { background: #fff; color: #111217; }
+  body { background: var(--surface); color: var(--ink); }
   button:not(:disabled), select { cursor: pointer; }
   input[type='search'] { min-width: 0; }
-  dialog::backdrop { background: rgb(7 8 14 / .48); backdrop-filter: blur(4px); }
+  dialog::backdrop { background: color-mix(in srgb, var(--hero) 48%, transparent); backdrop-filter: blur(4px); }
 
+  /* Fokus: ring 2px Blue 500, offset 2px. Halo 1px Blue 700 menjaga kontras ≥ 3:1 di kanvas putih. */
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
-    outline: 2px solid currentColor;
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
+  }
+  :where(a, button, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    box-shadow: 0 0 0 1px var(--focus-halo);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -41,5 +334,15 @@
       scroll-behavior: auto !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+@layer components {
+  /* Cahaya ambient hero: kiri = Blue, kanan = Yellow lembut, vignette netral */
+  .hero-ambient {
+    background:
+      radial-gradient(ellipse at 5% 108%, var(--hero-glow-left), transparent 61%),
+      radial-gradient(ellipse at 94% -12%, var(--hero-glow-right), transparent 54%),
+      radial-gradient(ellipse at 48% 45%, transparent 45%, rgb(0 0 0 / .6) 140%);
   }
 }
